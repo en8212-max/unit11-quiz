@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit 11 Vocabulary Challenge</title>
+    <style>
+        :root {
+            /* 馬卡龍色系定義 */
+            --bg-color: #FDF6F0; /* 奶油白背景 */
+            --card-bg: #FFFFFF;
+            --primary: #FFB7B2; /* 櫻花粉 */
+            --secondary: #B5EAD7; /* 薄荷綠 */
+            --accent: #E2F0CB; /* 檸檬黃 */
+            --text-color: #555555;
+            --input-border: #FFDAC1;
+            --button-hover: #FF9AA2;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "Segoe UI", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            padding: 30px;
+            border-top: 10px solid var(--secondary);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        /* 學生資料輸入區 */
+        .student-info-section {
+            background-color: #FFF9F9;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px dashed var(--primary);
+            margin-bottom: 30px;
+        }
+
+        .info-title {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .input-group input {
+            padding: 10px 15px;
+            border: 2px solid var(--input-border);
+            border-radius: 10px;
+            font-size: 1em;
+            outline: none;
+            transition: border-color 0.3s;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+        }
+
+        .question-card {
+            background-color: #FAFAFA;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 6px solid var(--accent);
+        }
+
+        .question-text {
+            font-size: 1.15em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .question-text.sentence-type {
+            color: #4A90E2; 
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin: 8px 0;
+            background-color: #FFF;
+            border: 2px solid #EEE;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1em;
+        }
+
+        .options label:hover {
+            border-color: var(--secondary);
+            background-color: #F0FFF4;
+        }
+
+        .options input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+        }
+
+        button.submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 30px;
+            box-shadow: 0 4px 10px rgba(255, 183, 178, 0.4);
+        }
+
+        button.submit-btn:hover {
+            background-color: var(--button-hover);
+        }
+
+        /* 結果頁面樣式 */
+        #result-area {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s;
+        }
+
+        .student-result-badge {
+            background-color: #F0F4F8;
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+            border: 2px solid var(--secondary);
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            color: white;
+            box-shadow: 0 5px 15px rgba(181, 234, 215, 0.5);
+        }
+
+        .score-number {
+            font-size: 3em;
+            font-weight: bold;
+        }
+
+        .score-label {
+            font-size: 1em;
+        }
+
+        .feedback-section {
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .feedback-item {
+            padding: 15px;
+            border-bottom: 1px solid #EEE;
+            margin-bottom: 10px;
+        }
+        
+        .feedback-item.wrong {
+            background-color: #FFF5F5;
+            border-left: 4px solid #FF6B6B;
+            border-radius: 5px;
+        }
+        
+        .feedback-item.correct {
+            background-color: #F0FFF4;
+            border-left: 4px solid #2ECC71;
+            border-radius: 5px;
+        }
+
+        .explanation {
+            font-size: 0.95em;
+            color: #555;
+            margin-top: 8px;
+            background: rgba(255,255,255,0.7);
+            padding: 8px;
+            border-radius: 5px;
+            line-height: 1.4;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="quiz-area">
+        <h1>Unit 11 Vocabulary Challenge</h1>
+        <p class="intro">共 20 題，每題 5 分。題目包含「單字釋義」與「例句填空」。</p>
+        
+        <div class="student-info-section">
+            <div class="info-title">請先輸入基本資料：</div>
+            <div class="input-group">
+                <input type="text" id="input-class" placeholder="班級 (例: 101)" required>
+                <input type="text" id="input-seat" placeholder="座號 (例: 05)" required>
+                <input type="text" id="input-name" placeholder="姓名 (例: 王小明)" required>
+            </div>
+        </div>
+
+        <form id="quiz-form">
+            <div id="questions-container">
+                </div>
+            <button type="button" class="submit-btn" onclick="calculateScore()">交卷看成績</button>
+        </form>
+    </div>
+
+    <div id="result-area">
+        <h1>測驗結果</h1>
+        <div id="result-info-display" class="student-result-badge"></div>
+
+        <div class="score-circle">
+            <span class="score-number" id="final-score">0</span>
+            <span class="score-label">Points</span>
+        </div>
+        <p style="color:#FF6B6B; font-weight:bold;">請截圖此畫面傳給老師！</p>
+        <div class="feedback-section" id="feedback-container">
+            </div>
+        <button class="submit-btn" onclick="location.reload()" style="background-color: var(--secondary); margin-top:20px;">再考一次</button>
+    </div>
+</div>
+
+<script>
+    // --- Unit 11 題庫 ---
+    // options 順序在初始化時會被隨機打亂
+    const questionBank = [
+        { type: 'def', q: "Achieve", options: ["完成/實現", "溝通", "黏貼", "預測"], answer: 0, explanation: "Achieve (vt.) 完成，實現。" },
+        { type: 'sent', q: "Abby has made every effort to ______ her lifelong ambition of being a singer.", options: ["achieve", "exist", "roast", "dash"], answer: 0, explanation: "Abby 盡一切努力要「實現」(achieve) 成為歌手的終身夙願。" },
+        { type: 'sent', q: "Set a goal and try hard to reach it, which will give you a sense of ______.", options: ["achievement", "communication", "ladder", "monster"], answer: 0, explanation: "努力達成目標會給你一種「成就感」(sense of achievement)。" },
+        { type: 'def', q: "Attempt", options: ["試圖", "鞠躬", "懸掛", "說服"], answer: 0, explanation: "Attempt (vt.) 試圖。" },
+        { type: 'sent', q: "Mars ______ to finish his term paper this week.", options: ["attempted", "bowed", "existed", "dashed"], answer: 0, explanation: "Mars 「試圖」(attempted) 在本週內完成他的學期論文。" },
+        { type: 'def', q: "Bow", options: ["鞠躬", "畫", "比率", "尾巴"], answer: 0, explanation: "Bow (vi.) 鞠躬。" },
+        { type: 'sent', q: "The chess players ______ to each other before the game.", options: ["bowed", "predicted", "stuck", "roasted"], answer: 0, explanation: "棋士們在比賽前互相「鞠躬」(bowed)。" },
+        { type: 'sent', q: "My uncle won’t waste a ______ on useless things.", options: ["cent", "ladder", "monster", "forehead"], answer: 0, explanation: "我叔叔絕不會在沒用的東西上浪費「一分錢」(cent)。" },
+        { type: 'def', q: "Communicate", options: ["溝通/交流", "維持", "運送", "烘烤"], answer: 0, explanation: "Communicate (vi.) 交流思想，通訊。" },
+        { type: 'sent', q: "For a counselor, it is essential to have good ______ skills.", options: ["communication", "opportunity", "individual", "transportation"], answer: 0, explanation: "對輔導員而言，擁有良好的「溝通」(communication) 技巧是必要的。" },
+        { type: 'def', q: "Dash", options: ["急衝", "存在", "畫", "說服"], answer: 0, explanation: "Dash (vi.) 急衝，猛衝。" },
+        { type: 'sent', q: "All the guests ______ out of the hotel when the alarm went off.", options: ["dashed", "maintained", "predicted", "hung"], answer: 0, explanation: "當警鈴響起時，所有的房客都「衝」(dashed) 到旅館外。" },
+        { type: 'def', q: "Drawing", options: ["圖畫/素描", "機會", "梯子", "怪獸"], answer: 0, explanation: "Drawing (n.) 圖畫，素描。" },
+        { type: 'sent', q: "Zora always ______ a picture of the scenery as a memory when touring foreign countries.", options: ["draws", "roasts", "sticks", "bows"], answer: 0, explanation: "Zora 旅遊時總是會「畫」(draws) 幅風景圖當作紀念。" },
+        { type: 'def', q: "Exist", options: ["存在", "離開", "預測", "比較"], answer: 0, explanation: "Exist (vi.) 存在，生存。" },
+        { type: 'sent', q: "Dinosaurs ______ on Earth in the distant past.", options: ["existed", "communicated", "persuaded", "dashed"], answer: 0, explanation: "恐龍曾「生存」(existed) 在地球上。" },
+        { type: 'sent', q: "Dolly wiped the sweat from her ______, waiting for the result.", options: ["forehead", "tail", "wagon", "drawing"], answer: 0, explanation: "Dolly 擦掉「額頭」(forehead) 上的汗。" },
+        { type: 'def', q: "Hang", options: ["掛/懸", "衝", "黏", "烤"], answer: 0, explanation: "Hang (vt.) 掛，懸。" },
+        { type: 'sent', q: "I need a ______ to hang my coat.", options: ["hanger", "ladder", "monster", "cent"], answer: 0, explanation: "我需要「衣架」(hanger) 掛外套。" },
+        { type: 'def', q: "Individual", options: ["個人的", "敏感的", "平滑的", "黏的"], answer: 0, explanation: "Individual (adj.) 個人的。" },
+        { type: 'sent', q: "Sherry wishes to have an ______ office.", options: ["individual", "artificial", "essential", "potential"], answer: 0, explanation: "Sherry 希望有一間「個別的」(individual) 辦公室。" },
+        { type: 'sent', q: "Alan fell off a ______ and sprained his ankle.", options: ["ladder", "wagon", "monster", "strategy"], answer: 0, explanation: "Alan 跌下「梯子」(ladder) 扭傷了腳踝。" },
+        { type: 'def', q: "Maintain", options: ["維持", "製造", "預測", "說服"], answer: 0, explanation: "Maintain (vt.) 維持 (keep)。" },
+        { type: 'sent', q: "The security guards did their best to ______ order at the concert.", options: ["maintain", "communicate", "exist", "roast"], answer: 0, explanation: "警衛盡全力「維持」(maintain) 秩序。" },
+        { type: 'sent', q: "James is writing a novel full of scary ______.", options: ["monsters", "wagons", "foreheads", "rates"], answer: 0, explanation: "James 正在寫一本充滿可怕「怪獸」(monsters) 的小說。" },
+        { type: 'def', q: "Opportunity", options: ["機會", "命運", "證據", "結果"], answer: 0, explanation: "Opportunity (n.) 機會 (chance)。" },
+        { type: 'sent', q: "The basketball player missed a good ______ to score.", options: ["opportunity", "communication", "achievement", "transit"], answer: 0, explanation: "籃球選手錯失了一個得分的好「機會」(opportunity)。" },
+        { type: 'def', q: "Persuade", options: ["說服", "保護", "預測", "調查"], answer: 0, explanation: "Persuade (vt.) 說服，勸說。" },
+        { type: 'sent', q: "The manager tried to ______ the employee not to resign.", options: ["persuade", "predict", "maintain", "exist"], answer: 0, explanation: "經理試著「勸說」(persuade) 員工不要辭職。" },
+        { type: 'def', q: "Predict", options: ["預言/預測", "完成", "畫畫", "黏貼"], answer: 0, explanation: "Predict (vt.) 預言，預測 (foretell)。" },
+        { type: 'sent', q: "The witch in the story ______ that the princess will die at 16.", options: ["predicts", "achieves", "bows", "sticks"], answer: 0, explanation: "巫婆「預言」(predicts) 公主會死去。" },
+        { type: 'sent', q: "The birth ______ keeps dropping every year.", options: ["rate", "cent", "ladder", "tail"], answer: 0, explanation: "出生「率」(rate) 每年持續下降。" },
+        { type: 'def', q: "Roast", options: ["烤(肉)", "煮沸", "切碎", "攪拌"], answer: 0, explanation: "Roast (vt./vi.) 烤。" },
+        { type: 'sent', q: "Meat ______ in butter would be more appetizing.", options: ["roasted", "dashed", "existed", "predicted"], answer: 0, explanation: "用奶油「烤過的」(roasted) 肉會更香味四溢。" },
+        { type: 'def', q: "Sensitive", options: ["敏感的", "慷慨的", "永久的", "平滑的"], answer: 0, explanation: "Sensitive (adj.) 敏感的，善於理解的。" },
+        { type: 'sent', q: "The government has to be ______ to the people’s needs.", options: ["sensitive", "sticky", "smooth", "reluctant"], answer: 0, explanation: "政府必須要善於「體察」(sensitive) 人民的需求。" },
+        { type: 'def', q: "Smooth", options: ["平滑的", "粗糙的", "黏的", "樂觀的"], answer: 0, explanation: "Smooth (adj.) 平滑的。" },
+        { type: 'sent', q: "The baby’s skin is as ______ as silk.", options: ["smooth", "sensitive", "potential", "artificial"], answer: 0, explanation: "嬰兒的皮膚就跟絲綢一樣「光滑」(smooth)。" },
+        { type: 'def', q: "Sticky", options: ["黏的", "平滑的", "危險的", "美味的"], answer: 0, explanation: "Sticky (adj.) 黏的。" },
+        { type: 'sent', q: "The boy tried to ______ the torn page back into the book.", options: ["stick", "bow", "draw", "hang"], answer: 0, explanation: "男孩試著把書頁「黏」(stick) 回去。" },
+        { type: 'sent', q: "Wagging her ______ softly, the cat kept mewing for food.", options: ["tail", "forehead", "monster", "drawing"], answer: 0, explanation: "貓咪輕搖著「尾巴」(tail)。" },
+        { type: 'def', q: "Transit", options: ["運輸", "過渡", "翻譯", "轉變"], answer: 0, explanation: "Transit (n.) 運輸，運送。" },
+        { type: 'sent', q: "Those valuable paintings were lost in ______.", options: ["transit", "communication", "opportunity", "existence"], answer: 0, explanation: "那些畫在「運送途中」(in transit) 遺失了。" },
+        { type: 'def', q: "Wagon", options: ["運貨馬車", "計程車", "船", "飛機"], answer: 0, explanation: "Wagon (n.) (四輪的)運貨馬車。" },
+        { type: 'sent', q: "A ______ full of goods got stuck on the railroad tracks.", options: ["wagon", "ladder", "hanger", "cent"], answer: 0, explanation: "一輛載滿貨物的「馬車」(wagon) 卡在鐵軌上。" }
+    ];
+
+    let currentQuestions = [];
+    
+    // 用於儲存每一題隨機打亂後的選項順序，以便計分時比對
+    let randomizedMap = []; 
+
+    // 洗牌算法
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    // 初始化測驗
+    function initQuiz() {
+        // 1. 隨機打亂題庫
+        const shuffledBank = shuffleArray([...questionBank]);
+        // 2. 取前 20 題
+        currentQuestions = shuffledBank.slice(0, 20);
+        
+        const container = document.getElementById('questions-container');
+        container.innerHTML = '';
+        randomizedMap = []; // 重置
+
+        // 3. 渲染題目
+        currentQuestions.forEach((q, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            
+            // 處理選項隨機化
+            // 複製一份選項，以免修改到原題庫
+            let optionsForThisQuestion = [...q.options];
+            let correctOptionText = q.options[q.answer]; // 記住正確答案的文字
+
+            // 打亂選項
+            optionsForThisQuestion = shuffleArray(optionsForThisQuestion);
+            
+            // 找出正確答案在新陣列中的位置
+            let newAnswerIndex = optionsForThisQuestion.indexOf(correctOptionText);
+
+            // 存入 map 供後續計分使用
+            randomizedMap.push({
+                correctAnswerIndex: newAnswerIndex,
+                shuffledOptions: optionsForThisQuestion
+            });
+
+            // 判斷是否為例句題
+            const typeLabel = q.type === 'sent' ? '<span style="color:#FFB7B2; font-size:0.8em;">[例句填空]</span> ' : '<span style="color:#B5EAD7; font-size:0.8em;">[單字解釋]</span> ';
+            const questionClass = q.type === 'sent' ? 'question-text sentence-type' : 'question-text';
+            
+            let optionsHtml = '';
+            optionsForThisQuestion.forEach((opt, optIndex) => {
+                optionsHtml += `
+                    <label>
+                        <input type="radio" name="q${index}" value="${optIndex}">
+                        ${opt}
+                    </label>
+                `;
+            });
+
+            card.innerHTML = `
+                <div class="${questionClass}">${index + 1}. ${typeLabel}${q.q}</div>
+                <div class="options">${optionsHtml}</div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    // 計算分數
+    function calculateScore() {
+        // 1. 檢查學生資料是否填寫
+        const classVal = document.getElementById('input-class').value.trim();
+        const seatVal = document.getElementById('input-seat').value.trim();
+        const nameVal = document.getElementById('input-name').value.trim();
+
+        if (!classVal || !seatVal || !nameVal) {
+            alert("⚠️ 請先填寫上方的「班級、座號、姓名」才能交卷喔！");
+            // 滾動到上方提醒學生
+            window.scrollTo(0, 0);
+            return;
+        }
+
+        let score = 0;
+        let feedbackHtml = '';
+
+        currentQuestions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAnswer = selected ? parseInt(selected.value) : -1;
+            
+            // 從 randomizedMap 獲取這一題「變更順序後」的正確答案索引
+            const currentQMap = randomizedMap[index];
+            const correctIndex = currentQMap.correctAnswerIndex;
+            const shuffledOpts = currentQMap.shuffledOptions;
+
+            const isCorrect = userAnswer === correctIndex;
+            if (isCorrect) score += 5;
+
+            // 產生詳解 HTML
+            feedbackHtml += `
+                <div class="feedback-item ${isCorrect ? 'correct' : 'wrong'}">
+                    <strong>第 ${index + 1} 題：${q.q}</strong><br>
+                    <span style="font-size: 0.9em; color: #666;">
+                        你的答案：${userAnswer === -1 ? '未作答' : shuffledOpts[userAnswer]} 
+                        ${isCorrect ? '⭕' : '❌'}
+                    </span>
+                    <div class="explanation">
+                        <span style="color:#2ECC71; font-weight:bold;">正確答案：${shuffledOpts[correctIndex]}</span><br>
+                        💡 解析：${q.explanation}
+                    </div>
+                </div>
+            `;
+        });
+
+        // 顯示結果
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-area').style.display = 'block';
+        
+        // 填入學生資料
+        document.getElementById('result-info-display').innerText = `${classVal}班 ${seatVal}號 - ${nameVal}`;
+        
+        document.getElementById('final-score').innerText = score;
+        document.getElementById('feedback-container').innerHTML = feedbackHtml;
+        
+        window.scrollTo(0, 0);
+    }
+
+    // 啟動程式
+    initQuiz();
+</script>
+
+</body>
+</html>
